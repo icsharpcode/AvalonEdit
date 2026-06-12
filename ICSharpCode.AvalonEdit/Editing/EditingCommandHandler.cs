@@ -279,7 +279,7 @@ namespace ICSharpCode.AvalonEdit.Editing
 			// HasSomethingSelected for delete command
 			TextArea textArea = GetTextArea(target);
 			if (textArea != null && textArea.Document != null) {
-				args.CanExecute = !textArea.Selection.IsEmpty;
+				args.CanExecute = !textArea.Selection.IsEmpty && textArea.ReadOnlySectionProvider.CanInsert(textArea.Caret.Offset);
 				args.Handled = true;
 			}
 		}
@@ -291,7 +291,7 @@ namespace ICSharpCode.AvalonEdit.Editing
 			// HasSomethingSelected for copy and cut commands
 			TextArea textArea = GetTextArea(target);
 			if (textArea != null && textArea.Document != null) {
-				args.CanExecute = textArea.Options.CutCopyWholeLine || !textArea.Selection.IsEmpty;
+				args.CanExecute = (textArea.Options.CutCopyWholeLine || !textArea.Selection.IsEmpty) && (args.Command != ApplicationCommands.Cut || textArea.ReadOnlySectionProvider.CanInsert(textArea.Caret.Offset));
 				args.Handled = true;
 			}
 		}
