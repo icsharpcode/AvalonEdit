@@ -331,7 +331,10 @@ namespace ICSharpCode.AvalonEdit.Editing
 					pos = new TextViewPosition(document.GetLocation(editOffset + firstInsertionLength));
 					textArea.ClearSelection();
 				}
-				textArea.Caret.Position = textArea.TextView.GetPosition(new Point(GetXPos(textArea, pos), textArea.TextView.GetVisualTopByDocumentLine(Math.Max(startLine, endLine)))).GetValueOrDefault();
+
+				DocumentLine documentLine = textArea.Document.GetLineByNumber(Math.Max(startLine, endLine));
+				VisualLine visualLine = textArea.TextView.GetOrConstructVisualLine(documentLine);
+				textArea.Caret.Position = visualLine.GetTextViewPosition(new Point(GetXPos(textArea, pos), visualLine.VisualTop), EnableVirtualSpace);
 			}
 		}
 
