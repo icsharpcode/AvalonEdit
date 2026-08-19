@@ -2042,7 +2042,7 @@ namespace ICSharpCode.AvalonEdit.Rendering
 				Redraw();
 			}
 			if (e.Property == ColumnRulerPenProperty) {
-				columnRulerRenderer.SetRuler(this.Options.ColumnRulerPosition, this.ColumnRulerPen);
+				columnRulerRenderer.SetRuler(Options.ShowColumnRuler ? this.Options.ColumnRulerPosition : -1, this.ColumnRulerPen);
 			}
 			if (e.Property == CurrentLineBorderProperty) {
 				currentLineHighlighRenderer.BorderPen = this.CurrentLineBorder;
